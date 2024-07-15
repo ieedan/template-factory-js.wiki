@@ -1,7 +1,7 @@
 # Introduction
 **template-factory-js** is a npm package that helps you build project templates extremely easily. While it is easy to start if you want to unlock the full power of **template-factory-js** some learning is required.
 
-# create(opts) [func]
+# `create` [func]
 
 The main export of **template-factory-js** is a function called `create` this is the entry point for the template CLI.
 
@@ -72,7 +72,7 @@ await create({
 # util [export]
 Any utility functions for this library will be exported under here.
 
-## util.relative(relativePath, importMetaUrl) [func]
+## `util.relative` [func]
 This function helps you locate a resource relative to the code being run instead of relative to where the user is calling the script.
 
 This is helpful when trying to access files within your project. 
