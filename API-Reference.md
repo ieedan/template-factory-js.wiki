@@ -89,7 +89,7 @@ console.log(path) // C:\node\node_modules\your-project\templates\example\templat
 
 ### Args
 - relativePath - The relative path of the resource you are trying to access (relative to the code being run NOT the root of the project)
-- importMetaUrl - The node type `import.meta.url`
+- importMetaUrl - The node type `import.meta.url` this needs to be passed so that it is relative to where your code is running not the **template-factory** code.
 
 ### Example
 ```ts
