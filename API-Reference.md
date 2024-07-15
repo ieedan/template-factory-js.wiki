@@ -134,7 +134,7 @@ export type Template<State = unknown> = {
 - name* - The name of the template to be displayed to the user in the prompt.
 - flag* - The value of the flag used to select this template.
 - path* - The local path to the template. (templates/example)
-- repo* - The repository where the template is hosted. Ex: (https://github.com/user/example.git)
+- repo* - The repository where the template is hosted. Ex: (`https://github.com/user/example.git`)
 - excludeFiles - Any files that should not be copied from the template when creating the new project.
 - prompts - Prompts can be run to ask the user different questions and run code based on their answers.
 - templateFiles - Specify a file for which you want to replace part of its content. This is useful for renaming placeholder names to the project name such as in the `package.json`
@@ -158,6 +158,84 @@ await create({
 	],
 });
 ```
+
+### With State
+This example includes a state object that can be manipulated from each callback.
+
+```ts
+await create({
+	appName: 'Example',
+	version: '1.0.0',
+	templates: [
+		{
+			name: 'Example',
+			flag: 'example',
+			path: util.relative('../templates/example', import.meta.url),
+			excludeFiles: ['template-files'],
+                        state: { copyCompleted: false },
+			copyCompleted: async ({ state }) => {
+				console.log(state.copyCompleted) // false
+				state.copyCompleted = true;
+			},
+			completed: async ({ state }) => {
+				console.log(state.copyCompleted) // true
+			} 
+		} satisfies Template<{ copyCompleted: false }>,
+	],
+});
+```
+
+# Prompt [type]
+A prompt is essentially a question to the user where based on their choice we run arbitrary code. When creating a prompt you can hook into different callbacks to run code based on the users choice.
+
+```ts
+export type Prompt<State> = {
+	/** What kind of prompt */
+	kind: PromptKind;
+	/** The initial value for the prompt
+	 *
+	 *  For multiselect prompts this will be an array of option names
+	 */
+	initialValue?: unknown | unknown[];
+	/** Message when prompt is shown */
+	message: string;
+	/** Determines whether the user must select an option (only for `multiselect` prompts) */
+	required?: boolean;
+	/** The options available for the prompt (only for `select` or `multiselect` prompts) */
+	options?: PromptOption<State>[];
+	yes?: Selected<State>;
+	no?: Selected<State>;
+	result?: {
+		/** Runs after any option or yes/no code will also run after any child prompts or
+		 *  the option or yes/no code.
+		 *
+		 *  Useful when you need to operate with the result of a prompt.
+		 *
+		 * @param result Result of the parent prompt
+		 * @param opts Options from the template
+		 * @returns
+		 */
+		run: (
+			result: unknown | unknown[],
+			opts: TemplateOptions<State>
+		) => Promise<Prompt<State>[] | void>;
+		/** Message shown while `run` function is executing (not shown while running child prompts) */
+		startMessage?: string;
+		/** Message shown when `run` function is done (not shown while running child prompts) */
+		endMessage?: string;
+	};
+};
+```
+
+## Properties ('*' for required)
+- kind* - `'confirm' | 'select' | 'multiselect'` this determines how the prompt shows to the user and how callbacks are executed.
+- message* - The question the prompt is asking.
+- required - Determines whether an option must be selected (`multiselect` prompts only)
+- initialValue - The initial value of the prompt (`confirm` = boolean, `select` = string, `mutliselect` = string[])
+- options - The options for the prompt (`multiselect` and `select` prompts only)
+- yes - What to do when answer is yes (`confirm` prompts only)
+- no - What to do when answer is no (`confirm` prompts only)
+- result - Callback object for the result of the prompt. This is called after any option / yes / no callbacks and also includes the prompt result allowing to operate on it directly.
 
 # util [export]
 Any utility functions for this library will be exported under here.
