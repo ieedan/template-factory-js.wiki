@@ -1,0 +1,2 @@
+# Introduction
+**template-factory-js** is a npm package that helps you build project templates extremely easily. While it is easy to start if you want to unlock the full power of **template-factory-js** some learning is required.
