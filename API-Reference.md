@@ -72,7 +72,7 @@ await create({
 });
 ```
 
-# Template<State = unknown> [type]
+# Template [type]
 This is the type you define to create a new template. 
 
 When defining a template you must provide the `name`, `flag` and either the `path` or `repo`.
@@ -128,6 +128,35 @@ export type Template<State = unknown> = {
 	/** Initial state for the template */
 	state?: State;
 };
+```
+
+## Properties ('*' for required)
+- name* - The name of the template to be displayed to the user in the prompt.
+- flag* - The value of the flag used to select this template.
+- path* - The local path to the template. (templates/example)
+- repo* - The repository where the template is hosted. Ex: (https://github.com/user/example.git)
+- excludeFiles - Any files that should not be copied from the template when creating the new project.
+- prompts - Prompts can be run to ask the user different questions and run code based on their answers.
+- templateFiles - Specify a file for which you want to replace part of its content. This is useful for renaming placeholder names to the project name such as in the `package.json`
+- copyCompleted - Callback that is executed after the template has been copied and replacements have been made but before any prompts are run.
+- completed - Callback that is executed after the outro is shown at the very end of the program.
+- state - Allows you to specify your own state object that will be passed in any callbacks for you to access.
+
+## Example
+Copies the files from `../templates/example` excluding the `template-files` directory.
+```ts
+await create({
+	appName: 'Example',
+	version: '1.0.0',
+	templates: [
+		{
+			name: 'Example',
+			flag: 'example',
+			path: util.relative('../templates/example', import.meta.url),
+			excludeFiles: ['template-files'],
+		},
+	],
+});
 ```
 
 # util [export]
