@@ -1,1 +1,1 @@
-Welcome to the template-factory-js wiki!
+Welcome to the **template-factory-js** wiki!
