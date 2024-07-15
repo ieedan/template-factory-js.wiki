@@ -83,7 +83,7 @@ But what if we need to get a template file that is stored where our code is actu
 
 You would call `util.relative` like this:
 ```ts
-const path = util.relative('../templates/example/template-files/README.md')
+const path = util.relative('../templates/example/template-files/README.md', import.meta.url)
 console.log(path) // C:\node\node_modules\your-project\templates\example\template-files\README.md
 ```
 
