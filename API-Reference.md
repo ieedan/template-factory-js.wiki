@@ -38,9 +38,33 @@ export type CreateOptions = {
 };
 ```
 
-## Properties ('*' for required)
+### Properties ('*' for required)
 - appName* - The name of your application (normally taken from `package.json`)
 - version* - The version of your application (normally taken from `package.json`)
 - templates* - The project templates configuration
 - respectGitIgnore - Default (true) when false the **template-factory** will not copy files included in .gitignore.
 - customization - Object to help you personalize the CLI app.
+
+## Example 
+```ts
+import color from 'chalk';
+
+await create({
+	appName: 'example',
+	version: '1.0.0',
+	templates: [
+            // ...
+        ],
+        respectGitIgnore: true,
+        customization: {
+            intro: async ({ appName, version }) => {
+		const name = color.bgHex('#ff5500').black(` ${appName} `);
+		const ver = color.gray(` v${version} `);
+		return name + ver;
+	    },
+	    outro: async () => {
+		return color.green('All done!');
+	    }
+        }
+});
+```
