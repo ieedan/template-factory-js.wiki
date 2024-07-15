@@ -1,11 +1,11 @@
 # Introduction
 **template-factory-js** is a npm package that helps you build project templates extremely easily. While it is easy to start if you want to unlock the full power of **template-factory-js** some learning is required.
 
-## create(opts)
+# create(opts)
 
 The main export of **template-factory-js** is a function called `create` this is the entry point for the template CLI.
 
-### [type] CreateOptions
+## [type] CreateOptions
 
 ```ts
 export type CreateOptions = {
@@ -37,7 +37,8 @@ export type CreateOptions = {
 	};
 };
 ```
-### Properties ('*' for required)
+
+## Properties ('*' for required)
 - appName* - The name of your application (normally taken from `package.json`)
 - version* - The version of your application (normally taken from `package.json`)
 - templates* - The project templates configuration
