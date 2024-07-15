@@ -237,6 +237,64 @@ export type Prompt<State> = {
 - no - What to do when answer is no (`confirm` prompts only)
 - result - Callback object for the result of the prompt. This is called after any option / yes / no callbacks and also includes the prompt result allowing to operate on it directly.
 
+### PromptOption [type]
+The type for the `options` property of `Prompt`.
+
+```ts
+export type PromptOption<State> = {
+	/** Name of option */
+	name: string;
+	select?: Selected<State>;
+};
+```
+
+#### Properties ('*' for required)
+- name* - Name of the option
+- select - Callback object for when option is selected
+
+### Selected [type]
+
+```ts
+export type Selected<State> = {
+	/** Custom code to run when this selection was made by the user.
+	 *
+	 *  To run more prompts dependent on this one return a list of prompts.
+	 */
+	run: (opts: TemplateOptions<State>) => Promise<Prompt<State>[] | void>;
+	/** Message shown while `run` function is executing (not shown while running child prompts) */
+	startMessage?: string;
+	/** Message shown when `run` function is done (not shown while running child prompts) */
+	endMessage?: string;
+};
+```
+
+#### Properties ('*' for required)
+- run - Callback for when the option is selected.
+- startMessage - The message that shows while awaiting `run`
+- endMessage - The message that shows once `run` is complete
+
+### TemplateOptions
+This is the object passed to every callback.
+
+```ts
+export type TemplateOptions<State> = {
+	/** The directory of the new project */
+	dir: string;
+	/** Name of the project as entered by the user */
+	projectName: string;
+	/** Call this to stop execution and write the message to the console */
+	error: (msg: string) => void;
+	/** Your template state */
+	state: State;
+};
+```
+
+#### Properties
+- dir - The directory of the new project.
+- projectName - The name of the project as chosen by the user.
+- error - Call this to stop execution and write to the console. (Necessary for error handling in your code)
+- state - The template state object.
+
 # util [export]
 Any utility functions for this library will be exported under here.
 
