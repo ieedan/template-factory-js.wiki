@@ -100,4 +100,3 @@ console.log(path) // C:\node\node_modules\your-project\templates\example\templat
 	path: util.relative('../templates/example', import.meta.url),
 }
 ```
-
