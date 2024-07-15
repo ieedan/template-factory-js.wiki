@@ -68,3 +68,36 @@ await create({
         }
 });
 ```
+
+# util [export]
+Any utility functions for this library will be exported under here.
+
+## util.relative(relativePath, importMetaUrl) [func]
+This function helps you locate a resource relative to the code being run instead of relative to where the user is calling the script.
+
+This is helpful when trying to access files within your project. 
+
+For example the user calls your code from `C:\projects` to create a project at the directory `./new-project` the dir passed from callbacks will be `C:\projects\new-project` but your code is actually running at `C:\node\node_modules\your-project`. In this case running a function like `fs.readFile('README.md');` will try and read the `README.md` file at `C:\projects` because thats where the code was called from. So if you wanted to access the `README.md` within the new-project directory you could get the path with `path.join(dir, 'README.md')`. 
+
+But what if we need to get a template file that is stored where our code is actually running at `C:\node\node_modules\your-project\templates\example\template-files\README.md`? Thats where `util.relative` is useful. 
+
+You would call `util.relative` like this:
+```ts
+const path = util.relative('../templates/example/template-files/README.md')
+console.log(path) // C:\node\node_modules\your-project\templates\example\template-files\README.md
+```
+
+### Args
+- relativePath - The relative path of the resource you are trying to access (relative to the code being run NOT the root of the project)
+- importMetaUrl - The node type `import.meta.url`
+
+### Example
+```ts
+{
+	name: 'Example',
+	flag: 'example',
+        // Gets the absolute path relative to the code being run
+	path: util.relative('../templates/example', import.meta.url),
+}
+```
+
