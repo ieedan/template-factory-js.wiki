@@ -69,6 +69,64 @@ await create({
 });
 ```
 
+# Template<State = unknown> [type]
+This is the type you define to create a new template. 
+
+When defining a template you must provide the `name`, `flag` and either the `path` or `repo`.
+
+```ts
+export type Template<State = unknown> = {
+	/** Name of the template */
+	name: string;
+	/** Path to the template from the root of your project
+	 *
+	 *  To make sure paths are resolved correctly please pass them like this:
+	 * 	```js
+	 * 	{
+	 * 		//...
+	 *  	path: new URL('templates/sveltekit', import.meta.url).pathname.slice(1)
+	 *  }
+	 *  ```
+	 */
+	path?: string;
+	/** Repository to clone as a template
+	 *
+	 *  @example
+	 *  'https://github.com/ieedan/create.git
+	 */
+	repo?: string;
+	/** The value for the `-t` / `--template` used to select this template
+	 *
+	 *  @example
+	 *  // should include no whitespace
+	 *  "sveltekit-starter"
+	 */
+	flag: string;
+	/** Files/Directories that should be excluded from being copied
+	 *
+	 *  This uses .gitignore syntax. If you haven't set respectGitIgnore to false then
+	 *  any files/directories in your .gitignore file will be excluded.
+	 */
+	excludeFiles?: string[];
+	/** Specify prompts that are used to select options or features
+	 *
+	 *  [API Reference](https://github.com/ieedan/template-factory-js?tab=readme-ov-file#prompts)
+	 */
+	prompts?: Prompt<State>[];
+	/** Template files allow you to use an existing file and replace code inside based on the newly created project */
+	templateFiles?: TemplateFile<State>[];
+	/** Runs after files have been copied and replacements made but before features have been selected
+	 *
+	 *  This is generally a good place to generate files.
+	 */
+	copyCompleted?: (opts: TemplateOptions<State>) => Promise<void>;
+	/** Runs after the outro allowing you to show next steps or run final cleanup code. */
+	completed?: (opts: TemplateOptions<State>) => Promise<void>;
+	/** Initial state for the template */
+	state?: State;
+};
+```
+
 # util [export]
 Any utility functions for this library will be exported under here.
 
