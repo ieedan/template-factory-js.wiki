@@ -5,7 +5,7 @@
 
 The main export of **template-factory-js** is a function called `create` this is the entry point for the template CLI.
 
-## CreateOptions [type]
+## `CreateOptions` [type]
 
 ```ts
 export type CreateOptions = {
